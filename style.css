@@ -178,3 +178,7 @@ body:has(.fight) #comms{top:clamp(52px,9vh,84px);bottom:auto;left:10px}.console 
 @media (max-height:520px){.lift{gap:6px;padding:6px max(14px,env(safe-area-inset-left)) 6px}.lift .x,.lift header .x{width:44px;height:44px}.fl>em{font-size:14px;padding:2px 4px 3px}.sim.shaft{gap:4px;padding:6px}.shaft .door{width:min(150px,26vw)}.shaft .depth{font-size:52px}.hatb{aspect-ratio:1.5}.bigstars{font-size:64px}.lift footer .big{padding-top:2px;padding-bottom:2px}}
 body:has(.lift) #comms{left:auto;right:clamp(168px,23vw,270px);bottom:8px}
 #load{margin:28px 0}@media (max-height:520px){#load{margin:20px 0}}
+/* phones: the question sits at the top, so the keyboard does not push it away */
+@media (max-width:600px),(max-height:520px){.ask{justify-content:flex-start;padding-top:max(20px,6vh);gap:16px}}
+@media (max-width:600px) and (orientation:portrait){.ask{background:linear-gradient(#07051a 24vh,#07051a55 42vh,#07051ac0),url(assets/c2.webp) 50% 23vh/auto 92vh no-repeat #07051a}}
+@media (max-height:520px) and (orientation:landscape){.ask{padding-left:49vw;padding-right:4vw;background:linear-gradient(90deg,#07051a33 30%,#07051ad0 60%),url(assets/c2.webp) 100% 22%/135vw auto #07051a}.ask h2{font-size:26px;width:min(420px,46vw)}.ask input{width:min(420px,46vw)}}
