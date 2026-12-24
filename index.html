@@ -1,12 +1,28 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>White Hat</title>
 <meta name="description" content="A painted quest game for kids. A young good hacker beats animal machines with math, secret codes and logic."><meta name="theme-color" content="#07051a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="White Hat"><link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="preload" as="image" href="assets/title.webp" fetchpriority="high"><link id="font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="style.css?v=0cb1a070f3"><link rel="stylesheet" href="src/games.css?v=fa3a75efce"><link rel="modulepreload" href="game.js?v=420a08d1f1"></head>
-<body>
-<canvas id="game" aria-label="Game picture"></canvas>
-<div id="ui" hidden><div id="hud"><div id="goal" class="plate" hidden></div><div id="parts" aria-label="Machine parts found"></div><div id="clue" class="plate" hidden></div><nav id="corner"><button id="clueb" type="button" aria-label="Secret drawer riddle" hidden></button><button id="gearb" type="button" aria-label="My notebook" hidden></button><button id="homeb" type="button" aria-label="World map" hidden></button><button id="soundb" type="button" aria-label="Sound"></button></nav></div></div>
-<div id="fights"></div><div id="wait" hidden><i></i></div><div id="toasts" aria-live="polite"></div><div id="panels"></div><div id="talk" class="talk" hidden></div><div id="comic" hidden></div>
-<main id="title" style="--blur:url(data:image/webp;base64,UklGRnABAABXRUJQVlA4IGQBAADQBwCdASokABgAPu1urVIppiQiqrgIATAdiWYAsR9ChRX0Z4Wyuwf1oYG6L6+qXNMVfq45t7hQQpvspWjYs44LGJ8rCVxcAAD+rDn0RqfPjsHSpCJTwAT/thUk1lculY/K79GF98hLuritFZ6Ybc2UTJAVzFqoY1x8EH9pCJBbaWLmmJOzWE7a7SVY62gEcMeU9IVXo/kNr+dRmrxlaCekPYdCY7tfR8N1lSyG/bRSIvQMvV0Vrd3Vqyw58Gw9wYXVn8X4zXFW0aBs+ZtlJaNYrBa+15Y9Z/Z76uHeYc+J2+O9zKl4O54+L+hE46DZ+aZxZNa9ShdWCLhPSioXrXPoRLo3UNhzq7R2mCLrjUpmmG2I+DP9AVKcSsl5MQN+pnwJvCmpicbcJwMgJ88JMKxD9YUVu71wHqWIFrnYsE7QVYwEnat9EtVY8rKAT/zh33Z9eXvozLXZ3hrHUDtwtYhUYMAAAA==)"><h1>White Hat</h1><p>Every computer on Earth is locked. You can open them.</p><div id="load"><i></i></div></main>
-<script type="module" src="game.js?v=420a08d1f1"></script>
-</body></html>
+<style>
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;background:#07051a;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+#game{position:absolute;left:0;top:0;border:0;display:block;transform-origin:0 0;background:#07051a}
+#safe{position:fixed;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);visibility:hidden;pointer-events:none}
+#turn{position:fixed;left:50%;top:50%;width:112px;height:112px;margin:-56px;border-radius:30px;background:#07051ad9;pointer-events:none;opacity:0;transition:opacity .5s}
+#turn.on{opacity:1}#turn svg{position:absolute;inset:18px;animation:turn 2.4s ease-in-out infinite}@keyframes turn{0%,20%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(-90deg)}}
+</style></head>
+<body><div id="safe"></div><iframe id="game" src="play.html?v=b1c3cbac2b" title="White Hat" allow="autoplay; fullscreen; clipboard-write"></iframe>
+<div id="turn" aria-hidden="true"><svg viewBox="0 0 76 76" fill="none" stroke="#2ff3e0" stroke-width="5"><rect x="21" y="8" width="34" height="60" rx="7"/><path d="M33 60h10" stroke-linecap="round"/></svg></div>
+<script>
+// The game always lies on its side. On a phone or tablet that is held upright (or has its turning locked) the whole frame is turned a quarter,
+// and the browser turns taps and drags with it. While the child types a name the frame stands upright, because the keyboard does too.
+const game = document.getElementById('game'), safe = document.getElementById('safe'), hint = document.getElementById('turn'), touch = matchMedia('(pointer:coarse)').matches; let writing = false, told = false, was = '';
+function fit() {
+  const W = innerWidth, H = innerHeight, s = safe.getBoundingClientRect(), up = H > W, turned = touch && up && !writing, r = { x: s.left, y: s.top, w: s.width || W, h: up ? s.height || H : H - s.top };
+  const now = [turned, r.x, r.y, r.w, r.h].join(); if (now === was) return; was = now;
+  game.style.width = (turned ? r.h : r.w) + 'px'; game.style.height = (turned ? r.w : r.h) + 'px'; game.style.transform = turned ? `translate(${r.x + r.w}px,${r.y}px) rotate(90deg)` : `translate(${r.x}px,${r.y}px)`;
+  document.documentElement.dataset.turned = turned; if (turned && !told) { told = true; hint.classList.add('on'); setTimeout(() => hint.classList.remove('on'), 3600); } if (!turned) hint.classList.remove('on');
+}
+// a phone tells its new size a little after it was turned
+const again = () => { fit(); for (const t of [80, 250, 600, 1200]) setTimeout(fit, t); };
+window.typing = v => { writing = v; again(); if (!v) scrollTo(0, 0); }; for (const e of ['resize', 'orientationchange', 'pageshow']) addEventListener(e, again); visualViewport?.addEventListener('resize', fit);
+game.addEventListener('load', () => game.focus()); again();
+</script></body></html>
