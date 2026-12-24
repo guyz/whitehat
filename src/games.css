@@ -1,0 +1,13 @@
+/* the board of a lock game fills the whole glass. The picture does the talking, so there is only one short line under it */
+.panel.game .body{display:block;position:relative}.kboard{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;overflow:visible}
+.kboard .kt{font-family:"Chakra Petch",sans-serif;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:#07051a;stroke-width:.14em;stroke-linejoin:round;pointer-events:none}
+.khit{cursor:pointer}.khit:hover{filter:brightness(1.14)}.kheld{filter:drop-shadow(0 10px 8px #000a) brightness(1.12)}.kglow{filter:drop-shadow(0 0 9px var(--c)) brightness(1.2)}
+.kveil{position:absolute;inset:0;z-index:5;background:none;border:0;cursor:pointer}.kveil span{position:absolute;left:14px;top:10px;width:74px;height:74px;border-radius:50%;background:#0a0826;box-shadow:0 0 0 3px var(--c),0 0 24px var(--c);display:grid;place-items:center}.kveil img{width:58px}
+.panel.game .note{font-size:clamp(20px,4.7cqh,32px);line-height:1.15;text-wrap:balance}.panel.game h2{display:none}
+.swapb{display:grid;place-items:center;width:54px;height:54px;background:url(../assets/knob.webp) center/100% 100%;color:#ffe2a0}.swapb svg{width:26px;height:26px}
+
+/* wide screens: the buttons stand in a column at the right so the board gets the full height. Tall screens keep them on top */
+.panel.game:not(.tall) .card header{position:absolute;right:10px;top:10px;bottom:10px;width:64px;flex-direction:column-reverse;justify-content:flex-end;gap:8px;align-items:center}.panel.game:not(.tall) .body{margin-right:72px}.panel.game .hintb{width:62px;height:62px;min-width:0;padding:0;border:0;background:url(../assets/knob.webp) center/100% 100%;display:grid;place-items:center}.panel.game .hintb span{display:none}.panel.game .hintb img{width:40px;height:auto;margin:0}
+.panel.game:not(.tall) .pins{display:grid;gap:2px;margin:0}.panel.game:not(.tall) .grow{display:none}.panel.game .pins img{height:30px}
+.panel.game .card.bg{background:center/cover}.panel.game .card.bg::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 45%,#07051a55,#07051acc)}.panel.game .card>*{z-index:1}
+@media (max-height:520px){.panel.game .card .note{position:static;text-align:center;font-size:18px;line-height:1.1;min-height:1.1em;right:auto}.panel.game .card .pins{position:static}.panel.game:not(.tall) .card header{width:52px;gap:3px;top:4px}.panel.game:not(.tall) .body{margin-right:56px}.panel.game .hintb,.panel.game .x,.swapb{width:46px;height:46px}}
