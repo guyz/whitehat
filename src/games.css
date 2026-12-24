@@ -3,7 +3,7 @@
 .kboard .kt{font-family:"Chakra Petch",sans-serif;font-weight:700;text-anchor:middle;paint-order:stroke;stroke:#07051a;stroke-width:.14em;stroke-linejoin:round;pointer-events:none}
 .khit{cursor:pointer}@media (hover:hover){.khit:hover{filter:brightness(1.14)}}
 .kboard,.kboard *{touch-action:none;-webkit-touch-callout:none;-webkit-user-drag:none}.kheld{filter:drop-shadow(0 10px 8px #000a) brightness(1.12)}.kglow{filter:drop-shadow(0 0 9px var(--c)) brightness(1.2)}
-.kveil{position:absolute;inset:0;z-index:5;background:none;border:0;cursor:pointer}.kveil span{position:absolute;left:14px;top:10px;width:74px;height:74px;border-radius:50%;background:#0a0826;box-shadow:0 0 0 3px var(--c),0 0 24px var(--c);display:grid;place-items:center}.kveil img{width:58px}
+.panel.game.demo .card header{z-index:6}.panel.game.demo :is(.hintb,.swapb,.pins){display:none}.panel.game.demo h2{visibility:hidden}@media (max-height:520px){.panel.game .skipb{width:46px;height:46px}}.kveil{position:absolute;inset:0;z-index:5;background:none;border:0;cursor:pointer}.kveil span{position:absolute;left:14px;top:10px;width:74px;height:74px;border-radius:50%;background:#0a0826;box-shadow:0 0 0 3px var(--c),0 0 24px var(--c);display:grid;place-items:center}.kveil img{width:58px}
 .panel.game .note{font-size:clamp(20px,4.7cqh,32px);line-height:1.15;text-wrap:balance}.panel.game h2{display:none}
 .swapb{display:grid;place-items:center;width:54px;height:54px;background:url(../assets/knob.webp) center/100% 100%;color:#ffe2a0}.swapb svg{width:26px;height:26px}
 
