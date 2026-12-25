@@ -163,7 +163,7 @@ body:has(.fight) #comms{top:clamp(52px,9vh,84px);bottom:auto;left:10px}.console 
 @media (max-width:520px){#hud:has(#goal em) #parts{top:176px}#hud:has(#goal em:nth-of-type(2)) #parts{top:198px}#hud:has(#goal em:nth-of-type(3)) #parts{top:220px}}
 
 .gear .grown .area{grid-column:1/-1}.area p{display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,1.5fr);gap:6px 12px;align-items:center;margin:0;padding:5px 0;border-top:1px solid #3a2f6b;color:#fff;font-size:16px;line-height:1.25}.area>b{color:var(--amber);font-size:19px}
-.lens .five:not(.gone):not(.take){filter:sepia(1) saturate(4) hue-rotate(60deg)}
+.lens .five{margin-right:clamp(8px,2cqw,20px)}.lens{pointer-events:auto}.lens .aim{cursor:pointer;animation:lensup 1.6s ease-in-out infinite}@keyframes lensup{50%{transform:translateY(-5px);filter:brightness(1.2) drop-shadow(0 0 7px var(--teal))}}
 .lens img{aspect-ratio:1;height:auto}
 /* ---- the lift under the hideout, its floors, the shaft, medals and hats */
 .lift{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;gap:clamp(8px,1.8vh,16px);padding:clamp(8px,2vh,20px) clamp(14px,3vw,44px);background:linear-gradient(#07051ad0,#07051a8c 30%,#07051ad0),url(assets/shaft.webp) center/cover;animation:in .25s}.lift header{display:flex;align-items:center;gap:20px}.lift h2{font-size:clamp(26px,4vw,46px);line-height:1.05;text-shadow:0 3px 14px #000}.mcount{display:flex;align-items:center;gap:6px;font-size:clamp(22px,3vw,34px)}.mcount img{height:1.5em}
