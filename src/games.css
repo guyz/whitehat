@@ -12,3 +12,6 @@
 .panel.game:not(.tall) .pins{display:grid;gap:2px;margin:0}.panel.game:not(.tall) .grow{display:none}.panel.game .pins img{height:30px}
 .panel.game .card.bg{background:center/cover}.panel.game .card.bg::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 80% at 50% 45%,#07051a55,#07051acc)}.panel.game .card>*{z-index:1}
 @media (max-height:520px){.panel.game .card .note{position:static;text-align:center;font-size:18px;line-height:1.1;min-height:1.1em;right:auto}.panel.game .card .pins{position:static}.panel.game:not(.tall) .card header{width:52px;gap:3px;top:4px}.panel.game:not(.tall) .body{margin-right:56px}.panel.game .hintb,.panel.game .x,.swapb{width:46px;height:46px}}
+
+/* the big hand in the corner never covers the last words */
+@media (min-width:1001px) and (min-height:621px) and (pointer:fine){.panel.game>.hand{width:min(19vw,240px);right:-4vw}.panel.game:not(.tall):has(>.hand) .card .note{padding-right:36px}}
