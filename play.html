@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>White Hat</title>
 
-<link rel="preload" as="image" href="assets/title.webp" fetchpriority="high"><link id="font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="style.css?v=b99e274964"><link rel="stylesheet" href="src/games.css?v=c777e554eb"><link rel="modulepreload" href="game.js?v=f50b99762a"></head>
+<link rel="preload" as="image" href="assets/title.webp" fetchpriority="high"><link id="font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap" media="print" onload="this.media='all'"><link rel="stylesheet" href="style.css?v=b99e274964"><link rel="stylesheet" href="src/games.css?v=c777e554eb"><link rel="modulepreload" href="game.js?v=a20dbbfa68"></head>
 <body>
 <canvas id="game" aria-label="Game picture"></canvas>
 <div id="ui" hidden><div id="hud"><div id="goal" class="plate" hidden></div><div id="parts" aria-label="Machine parts found"></div><div id="clue" class="plate" hidden></div><nav id="corner"><button id="scanb" type="button" aria-label="Put your goggles on" hidden></button><button id="clueb" type="button" aria-label="Secret drawer riddle" hidden></button><button id="gearb" type="button" aria-label="My notebook" hidden></button><button id="homeb" type="button" aria-label="World map" hidden></button><button id="soundb" type="button" aria-label="Sound"></button></nav></div></div>
@@ -16,5 +16,5 @@ addEventListener('error', e => { const s = e.target; if (s?.tagName !== 'SCRIPT'
   const k = 'whitehat-again'; let n = 1; try { n = +sessionStorage[k] || 0; sessionStorage[k] = n + 1; } catch {} if (!n) return void setTimeout(() => location.reload(), 1500);
   const l = document.getElementById('load'); if (!l) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'big'; b.id = 'again'; b.textContent = 'Load again'; b.onclick = () => location.reload(); l.replaceWith(b); }, true);
 </script>
-<script type="module" src="game.js?v=f50b99762a"></script>
+<script type="module" src="game.js?v=a20dbbfa68"></script>
 </body></html>
